@@ -26,7 +26,7 @@ window.NEWS_POSTS = [
 
   {
     id: "letter-next-generation-of-leaders",
-    date: "2026-12-11",                 /* change to the day the paper ran it */
+    date: "2026-12-06",                 /* change to the day the paper ran it */
     tag: "Letter to the editor",
     title: "What our next generation of leaders can learn from Elmira's past",
     summary: "Putting off hard decisions only makes them more expensive. Why rising taxes drive up rents, and what it will take to break the cycle.",

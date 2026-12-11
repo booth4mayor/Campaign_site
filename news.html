@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News — Booth for Mayor of Elmira</title>
+<meta name="description" content="News and updates from the Booth for Mayor campaign in Elmira, New York: events, Council recaps, letters to the editor, and campaign milestones.">
+<meta property="og:title" content="News — Booth for Mayor of Elmira">
+<meta property="og:description" content="News and updates from the Booth for Mayor campaign in Elmira, New York: events, Council recaps, letters to the editor, and campaign milestones.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/yard-sign.png">
+<link rel="icon" type="image/png" href="assets/yard-sign-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   BOOTH FOR MAYOR — design tokens
+   Palette: signal red / ink navy / paper white / cool wash / amber
+   Type:    Archivo Black (display) · Public Sans (body) · Space Mono (utility)
+   ============================================================ */
+:root{
+  --red:#C73333;
+  --red-dark:#9E2222;
+  --navy:#1A1A1A;
+  --navy-soft:#2E2E2E;
+  --paper:#FFFFFF;
+  --wash:#F4F1EE;
+  --amber:#F2B705; /* used sparingly on dark panels only */
+  --rule:rgba(26,26,26,.16);
+  --muted:#5C5C5C;
+
+  --shadow-hard:6px 6px 0 var(--navy);
+  --shadow-hard-red:6px 6px 0 var(--red);
+
+  --maxw:1120px;
+  --pad:clamp(20px,5vw,48px);
+
+  --display:"Archivo Black",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--navy);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--red-dark)}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+/* --- utility type --- */
+.eyebrow::before{content:"★ ";color:var(--red);letter-spacing:0}
+.eyebrow.on-navy::before{color:#fff}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin:0 0 .6rem;
+  font-weight:700;
+}
+.eyebrow.on-navy{color:var(--amber)}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);text-transform:uppercase}
+h3{font-size:1.12rem;line-height:1.2;text-transform:uppercase}
+
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);max-width:56ch;color:var(--muted)}
+
+/* --- signature: speed stripes --- */
+.stripes{
+  height:12px;
+  background:linear-gradient(90deg,var(--red) 0 50%,var(--navy) 50% 100%);
+}
+.stripes--thin{height:6px}
+.rule-stripes{
+  height:8px;width:96px;margin-bottom:1.4rem;
+  background:linear-gradient(90deg,var(--red) 0 62%,var(--navy) 62% 100%);
+}
+
+/* --- skip link --- */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--amber);color:var(--navy);padding:12px 18px;font-weight:800;
+}
+.skip:focus{left:0}
+
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* ============ DISCLAIMER BAR (NY Election Law §14-106) ============ */
+.disclaimer-top{
+  background:var(--navy);color:#fff;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;
+  text-transform:uppercase;text-align:center;padding:7px 12px;
+}
+
+/* ================= HEADER ================= */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:var(--paper);
+  border-bottom:3px solid var(--navy);
+}
+.bar{display:flex;align-items:center;gap:24px;padding-block:14px}
+
+/* header logo — the printed yard sign itself, cropped to its blue frame */
+.brand{display:block;flex:0 0 auto;line-height:0;text-decoration:none}
+.brand img{height:62px;width:auto;display:block}
+@media (max-width:480px){.brand img{height:52px}}
+nav.main{margin-left:auto;display:flex;gap:26px;align-items:center}
+nav.main a{
+  font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--navy);text-decoration:none;padding:4px 0;
+  border-bottom:2px solid transparent;
+}
+nav.main a:hover{border-bottom-color:var(--red)}
+
+/* The header CTA is a button, not a nav link — these overrides are needed
+   because "nav.main a" outranks ".btn" on specificity and was forcing
+   dark text onto the red fill, making it nearly unreadable. */
+nav.main a.btn{
+  font-family:var(--display);font-size:.8rem;letter-spacing:.03em;
+  color:#fff;border:3px solid var(--navy);border-bottom:3px solid var(--navy);
+  padding:11px 18px;
+}
+nav.main a.btn:hover{border-bottom-color:var(--navy);color:#fff}
+nav.main a.btn[aria-current="page"]{color:#fff;border-bottom-color:var(--navy)}
+
+.btn{
+  display:inline-block;border:3px solid var(--navy);background:var(--red);color:#fff;
+  font-family:var(--display);font-size:.9rem;text-transform:uppercase;letter-spacing:.03em;
+  padding:13px 22px;text-decoration:none;cursor:pointer;
+  box-shadow:var(--shadow-hard);transition:transform .12s ease,box-shadow .12s ease;
+  line-height:1;text-align:center;
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--navy)}
+.btn--ghost{background:var(--paper);color:var(--navy)}
+.btn--navy{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow-hard-red)}
+.btn--navy:hover{box-shadow:3px 3px 0 var(--red)}
+.btn--sm{padding:10px 16px;font-size:.78rem;box-shadow:4px 4px 0 var(--navy)}
+.btn--wide{width:100%}
+.btn[disabled],.btn[aria-disabled="true"]{
+  background:var(--wash);color:var(--muted);border-color:var(--rule);
+  box-shadow:none;cursor:not-allowed;transform:none;
+}
+
+.menu-toggle{display:none;margin-left:auto;background:none;border:3px solid var(--navy);padding:8px 12px;font-family:var(--mono);font-weight:700;cursor:pointer}
+
+@media (max-width:900px){
+  nav.main{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--paper);border-bottom:3px solid var(--navy);
+    flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 20px;
+  }
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  nav.main .btn{margin-top:14px}
+  .menu-toggle{display:block}
+  .bar .btn--header{display:none}
+}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    repeating-linear-gradient(-45deg,rgba(14,31,61,.035) 0 2px,transparent 2px 11px),
+    var(--paper);
+  padding-block:clamp(46px,8vw,86px) clamp(40px,7vw,70px);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr}}
+
+/* ===== signmark: the yard sign as live type =====
+   Mirrors the printed sign exactly — five stars, heavy caps,
+   double-ruled office bar. Scales from phone to desktop. */
+.signmark{
+  background:var(--red);color:#fff;
+  padding:clamp(22px,4vw,34px) clamp(20px,4vw,40px) clamp(24px,4vw,36px);
+  border:4px solid var(--navy);box-shadow:10px 10px 0 var(--navy);
+  text-align:center;max-width:600px;
+}
+.signmark-stars{
+  font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.34em;line-height:1;
+  text-indent:.34em;margin-bottom:clamp(10px,1.6vw,16px);
+}
+.signmark-name{
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(3.4rem,11vw,6.6rem);line-height:.8;letter-spacing:.005em;
+}
+.signmark-office{
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(1.15rem,3.6vw,2.15rem);line-height:1;letter-spacing:.045em;
+  border-top:4px solid #fff;border-bottom:4px solid #fff;
+  padding:clamp(6px,1vw,9px) 0 clamp(7px,1.1vw,11px);
+  margin-top:clamp(12px,2vw,18px);
+}
+/* the printed sign itself, dropped in as artwork.
+   The sign carries its own frame, so only the offset shadow is added here. */
+.signimg{width:100%;max-width:600px;height:auto;box-shadow:10px 10px 0 var(--navy)}
+.signmark-sub{
+  font-family:var(--mono);font-weight:700;
+  font-size:clamp(.66rem,1.5vw,.82rem);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--navy);margin:1.2rem 0 1.5rem;max-width:600px;text-align:center;
+}
+.hero h1{position:absolute;left:-9999px}
+
+.promise{font-size:clamp(1.15rem,2.3vw,1.45rem);font-weight:600;max-width:34ch;line-height:1.35;color:var(--navy);margin:0 0 1.4rem}
+
+/* primary CTA: email capture (single dominant action, early-cycle) */
+.signup-card{
+  border:3px solid var(--navy);background:var(--paper);box-shadow:var(--shadow-hard-red);
+  padding:26px 24px 28px;
+}
+/* the button needs room to breathe before the fine print below it */
+.signup-card .btn{margin-top:4px}
+.signup-card .btn + .fineprint{margin-top:1.15rem}
+.sidebar-card .btn + .fineprint{margin-top:1.05rem}
+.action .btn + .fineprint{margin-top:1.05rem}
+.signup-card h2{font-size:1.35rem;margin-bottom:.5rem}
+.signup-card p{font-size:.93rem;color:var(--muted);margin:0 0 1.1rem}
+.field{display:block;margin-bottom:12px}
+.field span{
+  display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:700;margin-bottom:5px;color:var(--navy);
+}
+.field span .req{color:var(--red)}
+input,select,textarea{
+  width:100%;font-family:var(--body);font-size:1rem;color:var(--navy);
+  padding:11px 12px;border:2px solid var(--navy);background:var(--paper);border-radius:0;
+}
+textarea{min-height:88px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8A97AC}
+.fineprint{font-size:.76rem;color:var(--muted);margin:.9rem 0 0;line-height:1.5}
+
+/* expectation-setting list shown before an off-site form handoff */
+.ticks{list-style:none;margin:0 0 1.3rem;padding:0}
+.ticks li{position:relative;padding-left:26px;font-size:.92rem;margin-bottom:7px;color:var(--navy)}
+.ticks li::before{
+  content:"";position:absolute;left:0;top:.42em;width:12px;height:7px;
+  border-left:3px solid var(--red);border-bottom:3px solid var(--red);
+  transform:rotate(-45deg);
+}
+.action .ticks li{color:#DCE4F0}
+.action .ticks li::before{border-color:var(--amber)}
+
+/* ================= COUNTDOWN STRIP ================= */
+.ticker{background:var(--navy);color:#fff;padding:22px 0}
+.ticker-inner{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:center;justify-content:space-between}
+.count{display:flex;gap:10px;align-items:flex-end}
+.count .unit{text-align:center}
+.count .num{
+  font-family:var(--display);font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1;
+  background:var(--red);color:#fff;padding:8px 10px;display:block;min-width:2.6ch;
+  border-top:3px solid #fff;border-bottom:3px solid #fff;
+}
+.count .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;display:block;margin-top:6px}
+.ticker .to{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;max-width:22ch;line-height:1.5}
+.ticker .to strong{color:#fff;display:block;font-size:.95rem}
+
+/* ================= SECTIONS ================= */
+section{padding-block:clamp(52px,8vw,88px)}
+/* stop the sticky header from covering a heading we've just jumped to */
+[id]{scroll-margin-top:96px}
+section.wash{background:var(--wash)}
+section.ink{background:var(--navy);color:#fff}
+section.ink h2,section.ink h3{color:#fff}
+section.ink .lede{color:#C6D2E6}
+
+.sec-head{max-width:60ch;margin-bottom:clamp(28px,4vw,44px)}
+
+/* issues */
+.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.issue{
+  background:var(--paper);border:3px solid var(--navy);padding:24px 22px 22px;
+  position:relative;box-shadow:var(--shadow-hard);
+}
+.issue .tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--navy);color:#fff;padding:4px 8px;display:inline-block;margin-bottom:14px;font-weight:700;
+}
+.issue h3{margin-bottom:.6rem}
+.issue p{font-size:.95rem;color:var(--muted);margin:0}
+.issue::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--red)}
+.issue:nth-child(2)::after{background:var(--navy)}
+.issue:nth-child(3)::after{background:var(--red)}
+.issue:nth-child(4)::after{background:var(--navy)}
+
+/* bio */
+.bio{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,56px);align-items:start}
+@media (max-width:820px){.bio{grid-template-columns:1fr}}
+.portrait{
+  border:3px solid var(--navy);box-shadow:var(--shadow-hard-red);background:var(--wash);
+  aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-align:center;padding:20px;
+}
+.bio p{margin:0 0 1rem}
+.pullquote{
+  border-top:4px solid var(--red);border-bottom:4px solid var(--red);
+  padding:16px 0;margin:1.8rem 0 0;text-align:center;
+  font-family:var(--display);font-size:1.15rem;line-height:1.25;text-transform:uppercase;
+}
+
+/* ============ ACTION GRID ============ */
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.action{
+  border:3px solid #fff;padding:26px 22px;display:flex;flex-direction:column;gap:12px;
+  background:var(--navy-soft);
+}
+.action h3{font-size:1.3rem}
+.action p{font-size:.93rem;color:#C6D2E6;margin:0;flex:1}
+.action .btn{margin-top:6px}
+.action .fineprint{color:#9FB0C8;flex:0 0 auto}
+.action.soon{opacity:.92;border-style:dashed}
+/* the lead ask in the grid — red fill so the eye lands on it first */
+.action--lead{background:var(--red);border-color:#fff}
+.action--lead p{color:#FFE0E0}
+.action--lead .ticks li{color:#fff}
+.action--lead .ticks li::before{border-color:#fff}
+.action--lead .fineprint{color:#FFD2D2}
+.action--lead .btn{background:var(--paper);color:var(--navy);border-color:var(--navy)}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px}
+.amounts a{
+  font-family:var(--display);font-size:.95rem;text-align:center;text-decoration:none;
+  border:3px solid #fff;background:transparent;color:#fff;padding:11px 4px;line-height:1;
+}
+.amounts a:hover{background:var(--red);border-color:var(--red)}
+.badge-soon{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  border:2px solid var(--amber);color:var(--amber);padding:3px 7px;align-self:flex-start;font-weight:700;
+}
+
+/* ============ SOCIAL BAND ============
+   Sits between the action grid and the footer so the follow buttons get a
+   full-width band of their own instead of being one card among many. */
+.social-band{background:var(--red);color:#fff;padding-block:clamp(44px,7vw,72px)}
+.social-band h2{color:#fff}
+.social-band .rule-stripes{background:linear-gradient(90deg,#fff 0 62%,var(--navy) 62% 100%)}
+.social-band .eyebrow{color:#fff}
+.social-band .eyebrow::before{color:#fff}
+.social-lede{font-size:clamp(1.02rem,2vw,1.18rem);max-width:54ch;color:#FFE0E0;margin:.9rem 0 0}
+
+.social-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;margin-top:clamp(26px,4vw,38px);
+}
+.social{
+  display:flex;align-items:center;gap:16px;text-decoration:none;
+  background:var(--paper);color:var(--navy);
+  border:3px solid var(--navy);box-shadow:6px 6px 0 var(--navy);
+  padding:18px 20px;transition:transform .12s ease,box-shadow .12s ease;
+}
+.social:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy)}
+.social:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--navy)}
+.social svg{width:34px;height:34px;flex:0 0 auto;fill:var(--red)}
+.social-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.social-txt strong{
+  font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em;
+}
+.social-txt span{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-top:5px;
+}
+.social-note{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  border:2px dashed #fff;padding:14px 16px;margin-top:clamp(26px,4vw,38px);color:#fff;
+}
+
+/* social row folded into the closing red band on interior pages, so every
+   page ends with the same follow ask without stacking two red bands */
+.cta-social{
+  margin-top:clamp(28px,4vw,40px);
+  border-top:2px solid rgba(255,255,255,.45);
+  padding-top:clamp(22px,3vw,30px);
+}
+.cta-social h3{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;margin:0 0 16px;font-weight:700;
+}
+.cta-social .social-row{margin-top:0;max-width:840px;margin-inline:auto}
+.cta-social .social{text-align:left}
+
+/* compact icon row reused in the footer */
+.foot-social{display:flex;gap:12px;margin-top:16px}
+.foot-social a{
+  display:grid;place-items:center;width:42px;height:42px;
+  border:2px solid rgba(255,255,255,.55);border-bottom:2px solid rgba(255,255,255,.55);
+}
+.foot-social a:hover{background:var(--red);border-color:var(--red)}
+.foot-social svg{width:20px;height:20px;fill:#fff}
+
+/* ============ FOOTER ============ */
+footer.site{background:var(--navy);color:#C6D2E6;padding-block:44px 0;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-bottom:34px}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr}}
+footer.site h4{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;margin:0 0 12px;font-weight:700;
+}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:8px}
+footer.site a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+footer.site a:hover{border-bottom-color:var(--amber);color:var(--amber)}
+.disclaimer-foot{
+  border-top:1px solid rgba(255,255,255,.2);padding:20px 0;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;
+}
+.disclaimer-foot .note{display:block;text-transform:none;letter-spacing:0;color:#8FA3C2;font-family:var(--body);margin-top:8px;font-size:.78rem}
+
+
+
+
+/* ============================================================
+   MULTI-PAGE ADDITIONS
+   ============================================================ */
+
+/* page banner used on interior pages in place of the hero */
+.pagehead{
+  background:var(--navy);color:#fff;
+  padding-block:clamp(38px,6vw,62px);
+  border-bottom:6px solid var(--red);
+}
+.pagehead h1{
+  position:static;left:auto;
+  font-size:clamp(2.3rem,6vw,3.8rem);text-transform:uppercase;color:#fff;
+}
+.pagehead .lede{color:#D9D9D9;margin-top:1rem}
+.pagehead .eyebrow{color:#fff}
+.pagehead .eyebrow::before{color:#fff}
+
+/* active nav state */
+nav.main a[aria-current="page"]{border-bottom-color:var(--red);color:var(--red)}
+
+/* long-form prose column */
+.prose{max-width:68ch}
+.prose p{margin:0 0 1.15rem}
+.prose h3{margin:2.2rem 0 .7rem;font-size:1.25rem}
+.prose ul{padding-left:1.1rem;margin:0 0 1.15rem}
+.prose li{margin-bottom:.5rem}
+
+/* issue detail blocks */
+.stand{border-top:4px solid var(--navy);padding-top:26px;margin-bottom:44px}
+.stand:last-child{margin-bottom:0}
+.stand-num{
+  font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--red);
+  display:block;margin-bottom:.4rem;
+}
+.stand h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin-bottom:.9rem}
+.stand .claim{
+  font-family:var(--display);text-transform:uppercase;font-size:1.05rem;line-height:1.3;
+  border-top:3px solid var(--red);border-bottom:3px solid var(--red);
+  padding:13px 0;margin:0 0 1.2rem;
+}
+.stand .prose{max-width:66ch}
+.stand .willdo{background:var(--wash);border-left:8px solid var(--red);padding:18px 20px;margin-top:1.3rem}
+.stand .willdo h4{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  margin:0 0 .6rem;color:var(--red);font-weight:700;
+}
+.stand .willdo ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+.stand .willdo li{margin-bottom:.45rem}
+
+/* two-column layout with sticky sidebar */
+.split{display:grid;grid-template-columns:1fr 300px;gap:clamp(30px,5vw,58px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.sidebar{position:sticky;top:120px}
+@media (max-width:900px){.sidebar{position:static}}
+.sidebar-card{border:3px solid var(--navy);background:var(--paper);padding:22px 20px;box-shadow:var(--shadow-hard-red)}
+.sidebar-card h3{font-size:1.1rem;margin-bottom:.6rem}
+.sidebar-card p{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.jump{list-style:none;margin:0 0 22px;padding:0;border:3px solid var(--navy)}
+.jump li{border-bottom:1px solid var(--rule)}
+.jump li:last-child{border-bottom:none}
+.jump a{
+  display:block;padding:11px 15px;text-decoration:none;color:var(--navy);
+  font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+}
+.jump a:hover{background:var(--red);color:#fff}
+
+/* closing call-to-action band */
+.cta-band{background:var(--red);color:#fff;padding-block:clamp(40px,6vw,62px);text-align:center}
+.cta-band h2{color:#fff;font-size:clamp(1.7rem,4vw,2.6rem)}
+.cta-band p{max-width:52ch;margin:1rem auto 1.7rem;color:#FFE4E4}
+.cta-band .btn{border-color:#fff;background:var(--paper);color:var(--navy);box-shadow:6px 6px 0 var(--navy)}
+.cta-band .btn:hover{box-shadow:3px 3px 0 var(--navy)}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FAQ / disclosure */
+details.faq{border:3px solid var(--navy);margin-bottom:12px;background:var(--paper)}
+details.faq summary{
+  cursor:pointer;padding:15px 18px;font-family:var(--display);text-transform:uppercase;
+  font-size:1rem;list-style:none;display:flex;align-items:center;gap:12px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+";color:var(--red);font-size:1.3rem;line-height:1}
+details.faq[open] summary::before{content:"–"}
+details.faq .body{padding:0 18px 18px;font-size:.95rem;color:var(--muted)}
+details.faq .body p{margin:0 0 .8rem}
+details.faq .body p:last-child{margin:0}
+
+/* --- data tables used inside issue planks --- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+  margin:1.4rem 0 1.5rem;border:3px solid var(--navy);box-shadow:var(--shadow-hard)}
+/* grid and flex children default to min-width:auto, which lets a wide table
+   push the whole column past the viewport. Let them shrink instead. */
+.split>*,.stand,.stand .prose{min-width:0}
+table.dtable{border-collapse:collapse;width:100%;min-width:420px;background:var(--paper);font-size:.93rem}
+table.dtable caption{
+  caption-side:top;text-align:left;background:var(--navy);color:#fff;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:10px 14px;font-weight:700;
+}
+table.dtable th,table.dtable td{padding:11px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.dtable thead th{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--wash);font-weight:700;
+}
+table.dtable tbody th{font-weight:600;font-family:var(--body)}
+table.dtable tbody tr:last-child th,table.dtable tbody tr:last-child td{border-bottom:none}
+table.dtable td{font-family:var(--mono);font-weight:700;white-space:nowrap}
+table.dtable td.bad{color:var(--red-dark)}
+table.dtable td.good{color:#1F6F3D}
+
+/* an explicit limits-of-the-office note inside a plank */
+.stand .caveat{
+  border-left:8px solid var(--navy);background:var(--wash);
+  padding:16px 20px;margin-top:1.3rem;font-size:.95rem;
+}
+
+
+/* nested sub-entries in the jump list (subsections inside a plank) */
+.jump li.sub a{
+  padding-left:28px;font-size:.7rem;color:var(--muted);text-transform:none;letter-spacing:.02em;
+}
+.jump li.sub a::before{content:"\2014\00a0";color:var(--red)}
+.jump li.sub a:hover{color:#fff}
+
+/* subsection headings inside a plank need more air than a plain .prose h3 */
+.stand .prose h3{
+  margin:2.6rem 0 .9rem;font-size:1.3rem;
+  padding-top:1.1rem;border-top:2px solid var(--rule);
+}
+.stand .prose h3:first-child{margin-top:0;padding-top:0;border-top:none}
+
+/* footnote markers and per-section source list */
+.prose sup{font-family:var(--mono);font-size:.62em;line-height:0;margin-left:1px}
+.prose sup a{text-decoration:none;color:var(--red);font-weight:700}
+.prose sup a:hover{text-decoration:underline}
+.prose ol.sources{
+  margin:1.6rem 0 0;padding:14px 18px 14px 2.2rem;border-top:2px solid var(--rule);
+  font-size:.8rem;line-height:1.5;color:var(--muted);
+}
+.prose ol.sources li{margin-bottom:.35rem}
+.prose ol.sources li:target{background:#FFF6D6}
+/* brand-accurate social logos */
+.social[data-social="facebook"] svg,.foot-social a[data-social="facebook"] svg{fill:#1877F2}
+.social[data-social="instagram"] svg,.foot-social a[data-social="instagram"] svg{fill:url(#ig-grad)}
+/* ============ DONATE ============ */
+.hero-side{display:flex;flex-direction:column;gap:28px}
+.donate-card{
+  border:3px solid var(--navy);background:var(--navy);color:#fff;
+  box-shadow:var(--shadow-hard-red);padding:24px 24px 26px;
+}
+.donate-card h2{font-size:1.35rem;margin-bottom:.5rem;color:#fff}
+.donate-card p{font-size:.93rem;color:#D9D9D9;margin:0 0 1rem}
+.donate-card .amounts{margin-bottom:14px}
+.donate-card .btn{border-color:#fff;box-shadow:6px 6px 0 var(--red)}
+.donate-card .btn:hover{box-shadow:3px 3px 0 var(--red)}
+.donate-card .fineprint{color:#B5B5B5;margin-top:1.1rem}
+/* donate button in the closing red band: navy so it reads as its own ask */
+.cta-band .btn.btn--donate{background:var(--navy);color:#fff;border-color:#fff}
+/* ============ NEWS ============ */
+.post{border-top:4px solid var(--navy);padding-top:24px;margin-bottom:48px}
+.post:last-child{margin-bottom:0}
+.post-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:.8rem}
+.post-date{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.post-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;background:var(--navy);color:#fff;padding:4px 8px;font-weight:700;line-height:1.3}
+.post-tag--draft{background:var(--amber);color:var(--navy)}
+.post h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.9rem}
+.post:target h2{box-shadow:inset 0 -.32em 0 rgba(242,183,5,.5)}
+.post-img{width:100%;height:auto;border:3px solid var(--navy);box-shadow:var(--shadow-hard);margin:0 0 1.3rem}
+.post .prose{max-width:66ch}
+.post .prose > :last-child{margin-bottom:0}
+.post-summary{font-size:1.08rem;font-weight:600;color:var(--navy)}
+.post-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:1.3rem}
+.post-copy{background:none;border:0;padding:4px 0;cursor:pointer;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--rule)}
+.post-copy:hover{color:var(--red-dark);border-bottom-color:var(--red)}
+.news-empty{border:3px dashed var(--navy);padding:24px 22px;background:var(--wash)}
+.news-empty h2{font-size:1.4rem;margin-bottom:.6rem}
+.news-empty p{margin:0 0 1rem;color:var(--muted)}
+.jump.jump--posts a{text-transform:none;letter-spacing:.01em;font-size:.74rem;line-height:1.35}
+/* home page "Latest" strip */
+.news-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.news-card{display:flex;flex-direction:column;gap:10px;background:var(--paper);color:var(--navy);text-decoration:none;
+  border:3px solid var(--navy);box-shadow:var(--shadow-hard);padding:22px;transition:transform .12s ease,box-shadow .12s ease}
+.news-card:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy)}
+.news-card .post-meta{margin:0}
+.news-card h3{font-size:1.12rem}
+.news-card p{font-size:.93rem;color:var(--muted);margin:0;flex:1}
+.news-card .more{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red-dark)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.5"><stop offset="0" stop-color="#FDF497"/><stop offset="0.05" stop-color="#FDF497"/><stop offset="0.45" stop-color="#FD5949"/><stop offset="0.6" stop-color="#D6249F"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs></svg>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- NY Election Law requires this disclaimer on every page -->
+<div class="disclaimer-top">Paid for by The Committee to Elect Booth for Mayor</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Booth for Mayor, home">
+      <img src="assets/yard-sign-header.png" width="300" height="229" alt="Booth for Mayor">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">MENU</button>
+    <nav class="main" id="mainNav">
+      <a href="issues.html">Where I Stand</a>
+      <a href="about.html">About Me</a>
+      <a href="news.html">News</a>
+      <a href="involved.html">Get Involved</a>
+      <a class="btn btn--sm btn--header" data-form="yardsign" href="#">Get a Yard Sign</a>
+    </nav>
+  </div>
+  <div class="stripes stripes--thin"></div>
+</header>
+
+<main id="main">
+<div class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow">From the campaign</p>
+    <h1>News</h1>
+    <p class="lede">Updates from the trail, what happened at City Council, and letters I&rsquo;ve sent to the paper.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <!-- Posts are filled in from news.js. Edit that file, not this one. -->
+      <div data-news-list></div>
+
+      <div class="news-empty" data-news-empty hidden>
+        <h2>First updates coming soon</h2>
+        <p>The campaign posts here as things happen. Until then, the fastest way to keep up is Facebook.</p>
+        <a class="btn btn--sm" href="#follow">Follow the campaign</a>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <ul class="jump jump--posts" data-news-jump></ul>
+      <div class="sidebar-card">
+        <h3>Never miss an update</h3>
+        <p>Everything here goes up on Facebook and Instagram too, usually first.</p>
+        <a class="btn btn--wide btn--sm" href="#follow">Follow the campaign</a>
+      </div>
+      <div class="sidebar-card" style="margin-top:20px">
+        <h3>Have a tip or question?</h3>
+        <p>Something happening in your neighborhood the campaign should know about?</p>
+        <a class="btn btn--wide btn--sm btn--ghost" href="mailto:booth4mayor@gmail.com">Email the campaign</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Be part of the next update</h2>
+    <p>Every post here starts with someone who put up a sign, knocked a door, or chipped in.</p>
+    <div class="cta-row">
+      <a class="btn" data-form="yardsign" href="#">Request a yard sign</a>
+      <a class="btn" data-form="volunteer" href="#">Volunteer</a>
+      <a class="btn btn--donate" data-donate="news-footer" href="#">Donate</a>
+    </div>
+    <div class="cta-social" id="follow">
+      <h3>Follow the campaign</h3>
+      <div class="social-row">
+        <a class="social" data-social="facebook" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
+          <span class="social-txt"><strong>Facebook</strong><span>Booth for Mayor</span></span>
+        </a>
+        <a class="social" data-social="instagram" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.36 2.67.94 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.12-1.38.66-.66 1.08-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.12C21.33 1.36 20.66.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+          <span class="social-txt"><strong>Instagram</strong><span>Photos from the trail</span></span>
+        </a>
+        <a class="social" data-social="tiktok" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.2a5.76 5.76 0 0 0-.77-.05 5.79 5.79 0 1 0 5.79 5.79V9.01a7.35 7.35 0 0 0 4.29 1.37V7.29a4.28 4.28 0 0 1-3.34-1.47z"/></svg>
+          <span class="social-txt"><strong>TikTok</strong><span>Short clips, plain talk</span></span>
+        </a>
+      </div>
+      <p class="social-note" id="socialNote" hidden>Social links aren't connected yet &mdash; paste each page URL into the SOCIAL block near the bottom of this file and the buttons turn on.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="stripes" style="margin-bottom:36px"></div>
+  <div class="wrap foot-grid">
+    <div>
+      <h4>Booth for Mayor</h4>
+      <p style="margin:0 0 10px">A budget you can read. Reasonable taxes. Neighborhoods worth living in.</p>
+      <p style="margin:0"><a href="mailto:booth4mayor@gmail.com">booth4mayor@gmail.com</a></p>
+      <div class="foot-social">
+        <a data-social="facebook" href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
+        </a>
+        <a data-social="instagram" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.36 2.67.94 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.12-1.38.66-.66 1.08-1.33 1.38-2.12.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.12C21.33 1.36 20.66.94 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+        </a>
+        <a data-social="tiktok" href="#" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.12v-3.2a5.76 5.76 0 0 0-.77-.05 5.79 5.79 0 1 0 5.79 5.79V9.01a7.35 7.35 0 0 0 4.29 1.37V7.29a4.28 4.28 0 0 1-3.34-1.47z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>The campaign</h4>
+      <ul>
+        <li><a href="issues.html">Where I stand</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="involved.html">Get involved</a></li>
+        <li><a href="#follow">Follow the campaign</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Voter resources</h4>
+      <ul>
+        <li><a href="https://elections.ny.gov" target="_blank" rel="noopener">Check your registration</a></li>
+        <li><a href="tel:16077375475">Chemung County BOE &mdash; (607) 737-5475</a></li>
+        <li><a href="mailto:votechemung@chemungcountyny.gov">votechemung@chemungcountyny.gov</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disclaimer-foot">
+      Paid for by The Committee to Elect Booth for Mayor
+    </div>
+  </div>
+</footer>
+
+<script src="news.js"></script>
+<script>
+/* ============================================================
+   BOOTH FOR MAYOR — shared configuration and behavior
+   Edit CONFIG here once; it applies to every page on the site.
+   ============================================================ */
+const CONFIG = {
+
+  /* --- GOOGLE FORMS ---
+     Paste the "Send > link" URL for each form (the full /viewform URL).
+     Any left blank shows a "not connected yet" note instead of a dead link. */
+  FORMS: {
+    volunteer: "https://docs.google.com/forms/d/e/1FAIpQLSeR4g35MRkE72k3NviwokpkbFKklLNwbIqPmp2xAncJj94N1A/viewform?usp=header",
+    yardsign:  "https://docs.google.com/forms/d/e/1FAIpQLSfVsQihIywdae_JiZPY0dXT0poFWD4IkBr7rgQukRonp71GAg/viewform?usp=header"
+  },
+
+  /* --- SOCIAL ---
+     Paste the full public URL of each campaign account. Any left blank is
+     removed from the page automatically, so there are never dead buttons.
+       facebook:  "https://www.facebook.com/BoothForMayor"
+       instagram: "https://www.instagram.com/boothformayor"
+       tiktok:    "https://www.tiktok.com/@boothformayor"       */
+  SOCIAL: {
+    facebook:  "https://www.facebook.com/profile.php?id=61595617333955",
+    instagram: "https://www.instagram.com/booth4mayor/",
+    tiktok:    ""
+  },
+
+  /* Kept for older pages that still read CONFIG.FACEBOOK_URL. If SOCIAL.facebook
+     is blank, this is used instead. */
+  FACEBOOK_URL: "",
+
+  /* --- DONATIONS (Anedot) ---
+     Flip DONATIONS_OPEN to true only after the committee is registered with
+     NYSBOE and the Anedot account is approved and linked to the committee
+     bank account. */
+  DONATIONS_OPEN: true,
+  DONATE_URL: "https://secure.anedot.com/committee-to-elect-booth-for-mayor/f683aed5-b7ce-42f4-8a71-52c7b3f593d5?utm_source=anedot&utm_medium=qr_code&utm_campaign=ddd05249-51b8-43a7-8d92-3f7e84974b40",
+  DONATE_AMOUNTS: [25, 50, 100, 250],
+
+  /* Election Day: first Tuesday after the first Monday in November 2027.
+     Confirm with the Chemung County Board of Elections. */
+  ELECTION_DAY: "2027-11-02T06:00:00-05:00",
+  ELECTION_LABEL: "General Election"
+};
+
+/* ---------- mobile nav ---------- */
+(function nav(){
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('mainNav');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+  }));
+})();
+
+/* ---------- mark the current page in the nav ---------- */
+(function currentPage(){
+  const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  document.querySelectorAll('nav.main a[href]').forEach(a => {
+    const target = a.getAttribute('href').split('/').pop().split('#')[0].toLowerCase();
+    if (target && target === here) a.setAttribute('aria-current','page');
+  });
+})();
+
+/* ---------- Google Form link-outs ----------
+   Any element with data-form="key" opens CONFIG.FORMS[key] in a new tab.
+   Unconfigured keys are disabled with an explanation rather than a dead link. */
+(function formLinks(){
+  document.querySelectorAll('[data-form]').forEach(el => {
+    const url = CONFIG.FORMS[el.dataset.form];
+    if (url){
+      el.href = url;
+      el.target = '_blank';
+      el.rel = 'noopener';
+    } else {
+      el.setAttribute('aria-disabled','true');
+      el.addEventListener('click', e => {
+        e.preventDefault();
+        const note = el.parentElement.querySelector('.fineprint');
+        if (note){
+          note.textContent = 'This form isn\u2019t connected yet \u2014 add its Google Form link to the CONFIG block in this page.';
+          note.style.color = 'var(--red)';
+        }
+      });
+    }
+  });
+})();
+
+/* ---------- social links ----------
+   Wires every [data-social="platform"] element to CONFIG.SOCIAL[platform].
+   Unconfigured platforms are removed rather than left as dead links; if none
+   are configured, the follow band shows a short setup note instead of buttons.
+   [data-facebook] is still honored so older pages keep working. */
+(function social(){
+  const urls = Object.assign({}, CONFIG.SOCIAL || {});
+  if (!urls.facebook && CONFIG.FACEBOOK_URL) urls.facebook = CONFIG.FACEBOOK_URL;
+
+  const wire = (el, url) => {
+    el.href = url;
+    el.target = '_blank';
+    el.rel = 'noopener';
+  };
+
+  let live = 0;
+  document.querySelectorAll('[data-social]').forEach(el => {
+    const url = urls[el.dataset.social];
+    if (url){ wire(el, url); live++; }
+    else { (el.closest('.action, li') || el).remove(); }
+  });
+
+  document.querySelectorAll('[data-facebook]').forEach(el => {
+    if (urls.facebook){ wire(el, urls.facebook); live++; }
+    else { (el.closest('.action, li') || el).remove(); }
+  });
+
+  if (!live){
+    document.querySelectorAll('.social-row').forEach(r => r.remove());
+    document.querySelector('.foot-social')?.remove();
+    const note = document.getElementById('socialNote');
+    if (note) note.hidden = false;
+  }
+})();
+
+/* ---------- donations via Anedot ----------
+   Deep-links each preset amount into Anedot with ?amount= preselected
+   and a source tag so you can see which button was clicked. */
+(function donations(){
+  const btn = document.getElementById('donateBtn');
+  if (!btn) return;
+  const card = document.getElementById('donateCard');
+  const amounts = document.getElementById('donateAmounts');
+
+  const url = amt => {
+    const u = new URL(CONFIG.DONATE_URL);
+    if (amt) u.searchParams.set('amount', amt);
+    u.searchParams.set('source', amt ? ('web-' + amt) : 'web-open');
+    return u.toString();
+  };
+
+  const live = CONFIG.DONATIONS_OPEN && CONFIG.DONATE_URL && !CONFIG.DONATE_URL.includes('YOUR-');
+  if (!live){
+    btn.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+
+  card?.classList.remove('soon');
+  card?.querySelector('.badge-soon')?.remove();
+  const blurb = card?.querySelector('p');
+  if (blurb) blurb.textContent =
+    'Every contribution buys signs, literature, and postage. Contributions to a political campaign are not tax deductible.';
+
+  if (amounts){
+    (CONFIG.DONATE_AMOUNTS || []).forEach(amt => {
+      const a = document.createElement('a');
+      a.href = url(amt); a.textContent = '$' + amt;
+      a.target = '_blank'; a.rel = 'noopener';
+      amounts.appendChild(a);
+    });
+    if (amounts.children.length) amounts.hidden = false;
+  }
+
+  btn.href = url();
+  btn.textContent = 'Other amount';
+  btn.removeAttribute('aria-disabled');
+  btn.target = '_blank';
+  btn.rel = 'noopener';
+})();
+
+/* ---------- donate links ----------
+   Any [data-donate="where"] link goes to CONFIG.DONATE_URL, tagged with a
+   source so Anedot shows which button was clicked. [data-donate-amounts]
+   containers get one button per CONFIG.DONATE_AMOUNTS. If donations are
+   closed, these links and the home-page donate box are removed. */
+(function donateLinks(){
+  const open = CONFIG.DONATIONS_OPEN && CONFIG.DONATE_URL && !CONFIG.DONATE_URL.includes('YOUR-');
+  if (!open){
+    document.querySelectorAll('[data-donate-card]').forEach(el => el.remove());
+    document.querySelectorAll('[data-donate]').forEach(el => el.remove());
+    return;
+  }
+  const link = (where, amt) => {
+    const u = new URL(CONFIG.DONATE_URL);
+    if (amt) u.searchParams.set('amount', amt);
+    u.searchParams.set('source', 'web-' + where + (amt ? '-' + amt : ''));
+    return u.toString();
+  };
+  const wire = (el, url) => { el.href = url; el.target = '_blank'; el.rel = 'noopener'; };
+  document.querySelectorAll('[data-donate]').forEach(el => wire(el, link(el.dataset.donate)));
+  document.querySelectorAll('[data-donate-amounts]').forEach(box => {
+    (CONFIG.DONATE_AMOUNTS || []).forEach(amt => {
+      const a = document.createElement('a');
+      a.textContent = '$' + amt;
+      wire(a, link(box.dataset.donateAmounts, amt));
+      box.appendChild(a);
+    });
+  });
+})();
+
+/* ---------- countdown (home page only) ---------- */
+(function countdown(){
+  const d = document.getElementById('cd-d');
+  if (!d) return;
+  const target = new Date(CONFIG.ELECTION_DAY);
+  const label = document.getElementById('tickerLabel');
+  const dateEl = document.getElementById('tickerDate');
+  if (label) label.textContent = CONFIG.ELECTION_LABEL;
+  if (dateEl) dateEl.textContent =
+    target.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const pad = n => String(n).padStart(2,'0');
+  function tick(){
+    const diff = target - new Date();
+    if (diff <= 0){
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '00');
+      if (label) label.textContent = 'Polls are open';
+      return;
+    }
+    const s = Math.floor(diff/1000);
+    d.textContent = Math.floor(s/86400);
+    document.getElementById('cd-h').textContent = pad(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent = pad(Math.floor(s%3600/60));
+    document.getElementById('cd-s').textContent = pad(s%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+</script>
+</body>
+</html>

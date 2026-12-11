@@ -41,7 +41,7 @@ window.NEWS_POSTS = [
       "<p>We cannot change the past, nor should we dismiss those who came before us. But we can learn from their successes and mistakes. The measure of our next generation of leaders will be whether we have the honesty to recognize problems, the discipline to address them, and the determination to leave Elmira better than we found it.</p>" +
       "<p><em>&mdash; John Hunter Booth, Candidate for Mayor of the City of Elmira</em></p>",
     /* link: { url: "PASTE STAR-GAZETTE URL HERE", label: "Read it in the Star-Gazette" }, */
-    draft: true                          /* delete this line once it's printed */
+
   }
 
 ];
